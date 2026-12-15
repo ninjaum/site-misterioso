@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Parabéns</title>
+<meta name="claude:search" content="Site surpresa de parabéns feito para celular. Na tela inicial, um botão 'Clique aqui' foge para outro lugar quando tocado, até funcionar na terceira vez e soltar confete. Depois, uma galeria de fotos em tela cheia, no estilo polaroide, troca de foto a cada rolagem para baixo e termina numa mensagem de parabéns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--plum:#2a0f3d;--pink:#ff3d8b;--sun:#ffd23f;--ink:#fff;--paper:#fffaf2}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--plum);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden;height:100svh}
+html.snap{scroll-snap-type:y mandatory}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+.hand{font-family:Caveat,cursive}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="lock">
+
+<style>
+#inicio{position:relative;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:24px 28px calc(140px + env(safe-area-inset-bottom));background:radial-gradient(circle at 80% 10%,#5b1d7a 0,transparent 55%),radial-gradient(circle at 10% 95%,#7a1449 0,transparent 50%),var(--plum);transition:opacity .7s,transform .7s}
+#inicio.sai{opacity:0;transform:scale(1.08);pointer-events:none}
+#inicio h1{font-size:clamp(38px,11vw,56px)}
+#inicio h1 span{color:var(--sun)}
+#inicio p{margin:14px 0 0;font-size:18px;opacity:.85}
+#btn{position:absolute;left:50%;top:68%;transform:translate(-50%,-50%);font:800 20px Rubik,sans-serif;color:var(--plum);background:var(--sun);border:0;border-radius:999px;padding:18px 34px;min-height:56px;box-shadow:0 6px 0 #c99a00,0 14px 30px #0007;transition:left .35s cubic-bezier(.3,1.6,.5,1),top .35s cubic-bezier(.3,1.6,.5,1),background .3s;white-space:nowrap;touch-action:manipulation}
+#btn:active{box-shadow:0 2px 0 #c99a00;transform:translate(-50%,-46%)}
+#btn.treme{animation:treme .4s}
+#btn.ok{background:var(--pink);color:#fff;box-shadow:0 6px 0 #b0185a,0 14px 30px #0007}
+@keyframes treme{25%{rotate:-8deg}50%{rotate:7deg}75%{rotate:-4deg}}
+#dica{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:26px;color:var(--sun);opacity:0;transition:opacity .3s}
+</style>
+<section id="inicio">
+  <h1>Tenho uma coisa<br>pra <span>você</span>.</h1>
+  <p>Mas primeiro, um toque só.</p>
+  <button id="btn" type="button">Clique aqui</button>
+  <div id="dica" class="hand"></div>
+</section>
+
+<style>
+#galeria{display:none}
+#galeria.on{display:block}
+.slide{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+.slide:nth-child(odd){background:var(--plum)}
+.slide:nth-child(even){background:#3b1252}
+.card{width:min(100%,380px);background:var(--paper);padding:14px 14px 0;border-radius:6px;box-shadow:0 24px 50px #0009;opacity:0;transform:translateY(90px) rotate(0) scale(.85);transition:opacity .6s,transform .8s cubic-bezier(.2,1.2,.4,1)}
+.slide.on .card{opacity:1;transform:rotate(var(--r))}
+.foto{aspect-ratio:4/5;border-radius:3px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto b{font-size:64px;line-height:1}
+.foto small{display:block;font-size:15px;opacity:.9;margin-top:6px}
+.card p{margin:0;padding:12px 4px 16px;color:var(--plum);font-size:28px;text-align:center;line-height:1.1}
+.n{position:absolute;top:calc(18px + env(safe-area-inset-top));left:22px;font-weight:800;font-size:14px;opacity:.6}
+.desce{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));font-size:24px;color:var(--sun);animation:pula 1.4s infinite}
+@keyframes pula{50%{transform:translateY(8px)}}
+#pontos{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:8px;z-index:5}
+#pontos i{width:8px;height:8px;border-radius:50%;background:#fff5;transition:.3s}
+#pontos i.on{background:var(--sun);height:22px;border-radius:5px}
+.fim{text-align:center;max-width:420px}
+.fim h2{font-size:clamp(46px,14vw,70px);color:var(--sun)}
+.fim .hand{font-size:30px;line-height:1.2;margin:18px 0 28px}
+.fim button{font:800 17px Rubik,sans-serif;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:14px 26px;min-height:48px}
+.carta{padding:34px 24px 30px;background:repeating-linear-gradient(transparent 0 29px,#e8d9f2 29px 30px) var(--paper)}
+.carta p{font-size:clamp(20px,5.6vw,24px);line-height:30px;text-align:start;padding:0;white-space:pre-line}
+.slide.longo{height:auto;min-height:100svh;padding-top:56px;padding-bottom:56px}
+.amostra{font-size:13px;opacity:.55;margin-top:22px}
+</style>
+<main id="galeria"></main>
+<nav id="pontos" aria-hidden="true"></nav>
+<canvas id="confete" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20"></canvas>
+
+<script>
+{
+// ====== EDITE AQUI ======
+const NOME = 'Julinha';          // nome dela
+const FUGAS = 2;               // quantas vezes o botão foge (2 = funciona no 3º toque)
+const TEXTOS = ['Opa! Errou 😜', 'Quase... tenta de novo', 'Agora vai!'];
+const FOTOS = [                // troque src:'' pelo caminho/link da foto
+  {src:'fotos/1.jpg', legenda:'o dia mais feliz do ano chegou'},
+  {src:'fotos/2.jpg', legenda:'dia da melhor faxineira da loja'},
+  {src:'fotos/3.jpg', legenda:'dia da encantadora de gatos'},
+  {src:'fotos/4.jpg', legenda:'dia da pessoa mais paciente desse mundo'},
+  {src:'fotos/5.jpg', legenda:'dia da pessoa que faz essa cara antes de me ameaçar'},
+  {src:'fotos/7.jpg', legenda:'dia da pessoa q mais bebe em brochier (n tinha foto beba entao vai essa ai)', pos:'50% 30%'},
+  {src:'fotos/6.jpg', legenda:'e mesmo com todas essas qualidades, é o dia da pessoa mais querida do mundo', pos:'50% 15%'},
+];
+const CARTA = `feliz aniversário julinha!
+
+fiz esse treco só pra dizer que vc é incrível, sei que vai conquistar seus sonhos por ser forte, animada, esperta e corajosa;
+por estar sempre com amigos que te elevam e a família que te ama, também por gostar de conversar e se preocupar com eles;
+por ter confiança no seu futuro, e não saber desistir.
+
+aproveita seu dia (com muita sabedoria), te desejo sempre o melhor (beats e gin de 10), aquele clichê de poder contar comigo se precisar ta valendo (sem meme dessa vez)
+
+por fim, um grande abraço e aproveite os cu(kies)`;
+// ========================
+
+const cores = [['#ff3d8b','#ff9a3d'],['#7b5cff','#3dd6ff'],['#ffd23f','#ff6b3d'],['#2ec4a6','#3d7bff'],['#ff5c8a','#a83dff']];
+const gal = document.getElementById('galeria');
+const pontos = document.getElementById('pontos');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+gal.innerHTML = FOTOS.map((f, i) => {
+  const [a, b] = cores[i % cores.length];
+  const r = (i % 2 ? 1 : -1) * (2 + (i * 1.3) % 3);
+  const foto = f.src
+    ? `<img src="${esc(f.src)}" alt="${esc(f.legenda)}" style="object-position:${esc(f.pos || '50% 50%')}">`
+    : `<div><b>${i + 1}</b><small>sua foto aqui</small></div>`;
+  return `<section class="slide"><span class="n">${i + 1}/${FOTOS.length}</span>
+    <figure class="card" style="--r:${r}deg;margin:0"><div class="foto" style="background:linear-gradient(140deg,${a},${b})">${foto}</div><p class="hand">${esc(f.legenda)}</p></figure>
+    ${i === 0 ? '<span class="desce">↓</span>' : ''}</section>`;
+}).join('') + `<section class="slide longo"><span class="n">❤</span>
+    <div class="card carta" style="--r:-1.5deg"><p class="hand">${esc(CARTA)}</p></div></section>`
+  + `<section class="slide"><div class="fim">
+    <h2>Parabéns, ${esc(NOME)}!</h2>
+    <button id="denovo" type="button" style="margin-top:28px">Ver de novo ↑</button></div></section>`;
+pontos.innerHTML = FOTOS.map(() => '<i></i>').join('') + '<i></i><i></i>';
+
+const slides = [...gal.querySelectorAll('.slide')];
+const dots = [...pontos.children];
+const obs = new IntersectionObserver(es => {
+  for (const e of es) {
+    if (!e.isIntersecting) continue;
+    e.target.classList.add('on');
+    const i = slides.indexOf(e.target);
+    dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    if (i === slides.length - 1) confete(120);
+  }
+}, {threshold: .55});
+slides.forEach(s => obs.observe(s));
+
+// ---- botão fujão ----
+const btn = document.getElementById('btn');
+const inicio = document.getElementById('inicio');
+const dica = document.getElementById('dica');
+let toques = 0;
+
+function foge() {
+  const W = inicio.clientWidth, H = inicio.clientHeight;
+  const bw = btn.offsetWidth, bh = btn.offsetHeight, m = 20;
+  const atual = [btn.offsetLeft, btn.offsetTop];
+  let x, y, t = 0;
+  do {
+    x = m + bw / 2 + Math.random() * (W - bw - 2 * m);
+    y = H * .3 + Math.random() * (H * .62 - bh);
+    t++;
+  } while (Math.hypot(x - atual[0], y - atual[1]) < Math.min(W, H) * .35 && t < 30);
+  btn.style.left = x + 'px';
+  btn.style.top = y + 'px';
+}
+
+btn.addEventListener('click', () => {
+  toques++;
+  if (toques <= FUGAS) {
+    btn.classList.remove('treme'); void btn.offsetWidth; btn.classList.add('treme');
+    btn.textContent = TEXTOS[toques - 1] || 'Clique aqui';
+    dica.textContent = toques === FUGAS ? 'tá, agora eu deixo' : 'hihi, pega eu';
+    dica.style.opacity = 1;
+    if (navigator.vibrate) try { navigator.vibrate(40) } catch (e) {}
+    foge();
+    return;
+  }
+  btn.textContent = TEXTOS[TEXTOS.length - 1];
+  btn.classList.add('ok');
+  btn.disabled = true;
+  confete(220);
+  setTimeout(() => {
+    inicio.classList.add('sai');
+    gal.classList.add('on');
+    pontos.style.display = 'flex';
+    document.body.classList.remove('lock');
+    document.documentElement.classList.add('snap');
+    setTimeout(() => { inicio.style.display = 'none'; window.scrollTo(0, 0); }, 700);
+  }, 900);
+});
+
+document.getElementById('denovo').addEventListener('click', () => slides[0].scrollIntoView({behavior: 'smooth'}));
+
+// ---- confete ----
+const cv = document.getElementById('confete');
+const ctx = cv.getContext('2d');
+let ps = [], rodando = false;
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confete(n) {
+  if (reduz) return;
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  const pal = ['#ffd23f', '#ff3d8b', '#3dd6ff', '#fff', '#7b5cff', '#2ec4a6'];
+  for (let i = 0; i < n; i++) ps.push({
+    x: cv.width / 2, y: cv.height * .6,
+    vx: (Math.random() - .5) * 26 * devicePixelRatio, vy: -(Math.random() * 22 + 10) * devicePixelRatio,
+    s: (Math.random() * 7 + 5) * devicePixelRatio, r: Math.random() * 6, vr: Math.random() * .3 - .15,
+    c: pal[i % pal.length], v: 160
+  });
+  if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+}
+function passo() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ps = ps.filter(p => p.v-- > 0 && p.y < cv.height + 40);
+  for (const p of ps) {
+    p.vy += .6 * devicePixelRatio; p.vx *= .985; p.vy *= .985;
+    p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore();
+  }
+  if (ps.length) requestAnimationFrame(passo); else { rodando = false; ctx.clearRect(0, 0, cv.width, cv.height); }
+}
+}
+</script>
+</body>
+</html>
